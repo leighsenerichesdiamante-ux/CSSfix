@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-Based Manual: Computer Assembly & Disassembly – TESDA CSS NC II</title>
+    <style>
+        :root {
+            --primary: #004080;
+            --primary-dark: #002b5c;
+            --light: #f8f9fa;
+            --gray: #e9ecef;
+            --dark: #212529;
+            --warning: #ffc107;
+            --success: #28a745;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2.5rem 1rem 2rem;
+            text-align: center;
+        }
+        .logo-container {
+            margin-bottom: 1.5rem;
+        }
+        .logo-container img {
+            max-width: 240px;
+            height: auto;
+            border-radius: 50%;
+            border: 6px solid rgba(255,255,255,0.9);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.35);
+        }
+        h1 {
+            margin: 0.5rem 0 0.3rem;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin: 0;
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .intro-note {
+            max-width: 900px;
+            margin: 1.8rem auto;
+            padding: 1.2rem 1.5rem;
+            background: #e3f2fd;
+            border-left: 6px solid var(--primary);
+            border-radius: 4px;
+            font-style: italic;
+            color: #004080;
+        }
+        nav {
+            background: var(--gray);
+            padding: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        nav h2 {
+            margin: 0 0 1rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: 0.25s;
+        }
+        nav a:hover, nav a:focus {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        main {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+        h3 {
+            color: #0056b3;
+            margin: 1.2rem 0 0.6rem;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.2s;
+        }
+        h3:hover { color: var(--primary-dark); }
+        .step-content {
+            display: none;
+            padding: 1rem 0 0.5rem;
+            border-top: 1px solid #eee;
+        }
+        .warning, .tip {
+            padding: 1.2rem;
+            margin: 1.2rem 0;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .warning {
+            background: #fff8e1;
+            border-left: 6px solid var(--warning);
+        }
+        .tip {
+            background: #e8f5e9;
+            border-left: 6px solid var(--success);
+        }
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            font-size: 0.95rem;
+        }
+        footer .group {
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        #back-to-top:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .logo-container img { max-width: 180px; }
+            nav ul { flex-direction: column; gap: 0.8rem; }
+            main { padding: 0 1rem; }
+            section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="icenhs-logo.png" alt="Iligan City East National High School – Sta. Filomena Logo">
+    </div>
+    <h1>Web-Based Manual<br>Computer Assembly & Disassembly</h1>
+    <p>Aligned with TESDA Computer Systems Servicing (CSS) NC II Standards</p>
+</header>
+
+<div class="intro-note">
+    Use the navigation bar to jump between sections. Save this page to use offline. Best viewed on desktop.
+</div>
+
+<nav>
+    <h2>Quick Navigation</h2>
+    <ul>
+        <li><a href="#safety">Safety Precautions</a></li>
+        <li><a href="#tools">Tools & Materials</a></li>
+        <li><a href="#disassembly">Disassembly Procedure</a></li>
+        <li><a href="#assembly">Assembly Procedure</a></li>
+        <li><a href="#testing">Testing & Troubleshooting</a></li>
+        <li><a href="#about">About This Manual</a></li>
+    </ul>
+</nav>
+
+<main>
+
+<section id="safety">
+    <h2>Important Safety Precautions</h2>
+    <div class="warning">
+        <strong>Always prioritize safety to prevent injury or damage to components.</strong>
+    </div>
+    <ul>
+        <li>Shut down the system completely and unplug from the power source (including AVR/UPS).</li>
+        <li>Disconnect all external cables (power, monitor, keyboard, mouse, peripherals).</li>
+        <li>Ground yourself: use an anti-static wrist strap or frequently touch a grounded metal object to prevent ESD (electrostatic discharge).</li>
+        <li>Work on a clean, non-static surface (avoid carpets; prefer wood or anti-static mat).</li>
+        <li>Remove jewelry (rings, watches, bracelets) and ensure hands are dry.</li>
+        <li>Handle components only by their edges — never touch pins, gold contacts, or circuitry.</li>
+        <li>Strictly follow TESDA Occupational Health & Safety (OH&S) guidelines throughout the process.</li>
+    </ul>
+</section>
+
+<section id="tools">
+    <h2>Tools & Materials Needed</h2>
+    <ul>
+        <li>Phillips screwdriver (magnetic tip highly recommended)</li>
+        <li>Anti-static wrist strap (strongly recommended)</li>
+        <li>Small container or magnetic mat for screws</li>
+        <li>Clean, static-free workspace</li>
+        <li>Standard desktop PC components: ATX case, motherboard, CPU + cooler, RAM modules, power supply unit (PSU), storage drives (HDD/SSD), SATA cables, power cables</li>
+    </ul>
+    <div class="tip">
+        <strong>Tip:</strong> Organize all parts and tools before starting. Verify component compatibility with your motherboard manual.
+    </div>
+</section>
+
+<section id="disassembly">
+    <h2>Disassembly Procedure (Reverse Order for Reassembly)</h2>
+    <div class="step">
+        <h3>Step 1: Power Down & Prepare</h3>
+        <div class="step-content">
+            <p>Safely shut down the operating system → turn off power switch → unplug power cord → disconnect all peripherals and external cables.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 2: Remove Side Panels</h3>
+        <div class="step-content">
+            <p>Remove thumbscrews or regular screws at the rear → slide or lift off both side panels (refer to case manual if needed).</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 3: Remove Expansion Cards</h3>
+        <div class="step-content">
+            <p>Release PCIe latch (if present) → disconnect power cables → gently remove GPU, sound card, or other expansion cards.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 4: Remove Storage Drives</h3>
+        <div class="step-content">
+            <p>Disconnect SATA data and power cables → remove mounting screws → slide drives out of bays.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 5: Remove Power Supply</h3>
+        <div class="step-content">
+            <p>Disconnect all PSU cables from motherboard and drives → remove screws → lift PSU out carefully.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 6: Remove RAM Modules</h3>
+        <div class="step-content">
+            <p>Push down on both clips at the ends of each DIMM slot → gently lift RAM modules straight out.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 7: Remove CPU Cooler & CPU</h3>
+        <div class="step-content">
+            <p>Unscrew/unclip cooler → twist gently if thermal paste sticks → lift cooler → open CPU socket lever → carefully lift CPU by edges (store in protective case if possible).</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 8: Remove Motherboard</h3>
+        <div class="step-content">
+            <p>Disconnect front panel headers, USB, audio → remove standoff screws → carefully lift motherboard out of case.</p>
+        </div>
+    </div>
+    <div class="warning">
+        <strong>Note:</strong> Photograph each step if you are new to disassembly — reassembly follows the exact reverse order.
+    </div>
+</section>
+
+<section id="assembly">
+    <h2>Assembly Procedure</h2>
+    <div class="step">
+        <h3>Step 1: Prepare the Case</h3>
+        <div class="step-content">
+            <p>Install I/O shield plate → screw in motherboard standoffs matching the layout of your motherboard (do not overtighten).</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 2: Install Power Supply</h3>
+        <div class="step-content">
+            <p>Place PSU in designated area → secure with screws → route main cables through case openings (do not connect yet).</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 3: Mount Motherboard</h3>
+        <div class="step-content">
+            <p>Align I/O ports with shield → gently lower motherboard onto standoffs → secure with screws (finger-tight then quarter-turn).</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 4: Install CPU</h3>
+        <div class="step-content">
+            <p>Open socket lever → align CPU notches/triangle marker → place gently (no force) → close lever carefully.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 5: Apply Thermal Paste & Install CPU Cooler</h3>
+        <div class="step-content">
+            <p>Apply pea-sized thermal paste in center of CPU → mount cooler/fan → secure screws in cross pattern → connect fan header to CPU_FAN.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 6: Install RAM</h3>
+        <div class="step-content">
+            <p>Align notch on RAM with slot → push firmly until clips snap (use dual-channel slots recommended by motherboard manual).</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 7: Install Storage Drives</h3>
+        <div class="step-content">
+            <p>Mount HDD/SSD in bays → connect SATA data cable to motherboard → connect SATA power from PSU.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 8: Connect All Cables</h3>
+        <div class="step-content">
+            <p>24-pin ATX motherboard power → 4/8-pin CPU power → front panel headers (PWR SW, RESET, LEDs, USB, audio) → any remaining SATA/power cables.</p>
+        </div>
+    </div>
+    <div class="step">
+        <h3>Step 9: Close Case & Final Check</h3>
+        <div class="step-content">
+            <p>Replace side panels → reconnect peripherals → power on and observe POST.</p>
+        </div>
+    </div>
+    <div class="tip">
+        <strong>Tip:</strong> Refer to your specific motherboard manual for exact connector locations and BIOS key (usually Del or F2).
+    </div>
+</section>
+
+<section id="testing">
+    <h2>Post-Assembly Testing & Basic Troubleshooting</h2>
+    <ul>
+        <li>Power on: Verify fans spin, power LED lights, hear POST beeps (if any), and see display output.</li>
+        <li>Enter BIOS/UEFI: Check that CPU, RAM amount, and storage drives are correctly detected.</li>
+        <li>No power: Confirm PSU switch is on, 24-pin and CPU power cables are fully seated.</li>
+        <li>No display: Reseat RAM and GPU, check monitor cable/power, try different ports/slots.</li>
+        <li>Beep codes or error lights: Refer to motherboard manual for diagnosis.</li>
+    </ul>
+    <div class="tip">
+        <strong>Tip:</strong> After successful POST, install OS and run stability tests (e.g., stress test) before normal use.
+    </div>
+</section>
+
+<section id="about">
+    <h2>About This Manual</h2>
+    <p>This web-based manual was developed as a capstone project by Grade 12 – Computer Systems Servicing (CSS) students at Iligan City East National High School – Sta. Filomena.</p>
+    <p><strong>Developed by:</strong></p>
+    <ul>
+        <li>James R. Pananglitan</li>
+        <li>Leigh Robin D. Seneriches</li>
+        <li>Mekhaila E. Capisan</li>
+        <li>Melgibson Sarocam</li>
+        <li>Miguel S. Libago</li>
+    </ul>
+    <p>January 2026</p>
+</section>
+
+</main>
+
+<footer>
+    <p>Iligan City East National High School – Sta. Filomena | – Computer Systems Servicing (CSS) Strand | Aligned with TESDA NC II Standards</p>
+    <div class="group">
+        Capstone Project Group • January 2026
+    </div>
+</footer>
+
+<button id="back-to-top" title="Back to Top">↑</button>
+
+<script>
+    // Collapsible step functionality – improved initial state check
+    document.querySelectorAll('h3').forEach(heading => {
+        heading.addEventListener('click', () => {
+            const content = heading.nextElementSibling;
+            if (content && content.classList.contains('step-content')) {
+                content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+            }
+        });
+        // Ensure all step contents start collapsed
+        const content = heading.nextElementSibling;
+        if (content && content.classList.contains('step-content')) {
+            content.style.display = 'none';
+        }
+    });
+
+    // Back to Top button
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+        backToTop.style.display = (window.scrollY > 400) ? 'block' : 'none';
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
